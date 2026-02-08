@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes 💕</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body onload="startMusic()">
+
+<!-- Background Image (bg-love) -->
+<div class="background-image"></div>
+
+<!-- Floating hearts container -->
+<div class="hearts"></div>
+
+<!-- Hidden Music Button -->
+<button onclick="document.getElementById('music').play()" class="music-btn">
+🎵 Play Music
+</button>
+
+<audio id="music" loop autoplay>
+  <source src="music/love-song.aac" type="audio/aac">
+  <source src="music/love-song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="yes-container">
+  <!-- Circle Image of you both -->
+  <img src="couple-image.jpeg" alt="Happy Couple" class="center-image">
+  
+  <!-- Message Box -->
+  <div class="message-box">
+    <h2>I knew you would say yes coz you're a sucker for me 💖</h2>
+    
+    <p>I love you so much baby! I cherish every moment that I am privileged to be with you.</p>
+    <p>You are my reason for looking forward to a day coz it's another that I get to claim you as mine.</p>
+    <p>You mean the world to me and I can't wait to celebrate Valentine's Day with you! 🥰</p>
+    <p>Your Forever mine, with all my love ❤️</p>
+    
+    <!-- Display their reply -->
+    <div id="userReply" class="user-reply">
+      <h3>Your sweet message to me:</h3>
+      <div class="reply-content">
+        <p id="replyText">You didn't write a message, but that's okay! 💕</p>
+      </div>
+    </div>
+    
+    <p>I promise to cherish you and make every day special.</p>
+    <p>Can't wait to see you on Valentine's Day! 💘</p>
+    
+    <button class="share-btn" onclick="shareLove()">Share Our Love 💌</button>
+  </div>
+</div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+const replyText = document.getElementById("replyText");
+
+// Create main floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heart.style.opacity = 0.7 + Math.random() * 0.3;
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Create container hearts (small hearts inside boxes)
+function createContainerHearts() {
+  // Create hearts inside message box
+  const messageBox = document.querySelector('.message-box');
+  if (messageBox) {
+    const heartCount = 10;
+    for (let i = 0; i < heartCount; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('container-heart');
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      messageBox.appendChild(heart);
+    }
+  }
+  
+  // Create heart shadows around boxes
+  createHeartShadows();
+}
+
+// Create heart shadows around boxes
+function createHeartShadows() {
+  const boxes = document.querySelectorAll('.message-box, .user-reply');
+  
+  boxes.forEach(box => {
+    const shadowCount = 4;
+    for (let i = 0; i < shadowCount; i++) {
+      const shadow = document.createElement('div');
+      shadow.classList.add('heart-shadow');
+      
+      // Position shadows around the box
+      const positions = ['-20px -20px', 'calc(100% + 20px) -20px', '-20px calc(100% + 20px)', 'calc(100% + 20px) calc(100% + 20px)'];
+      const [left, top] = positions[i].split(' ');
+      shadow.style.left = left;
+      shadow.style.top = top;
+      shadow.style.animationDelay = (Math.random() * 3) + 's';
+      
+      box.parentNode.insertBefore(shadow, box.nextSibling);
+    }
+  });
+}
+
+// Create hearts around center image
+function createRingHearts() {
+  const centerImage = document.querySelector('.center-image');
+  if (centerImage) {
+    const ringHearts = 8;
+    for (let i = 0; i < ringHearts; i++) {
+      const angle = (i / ringHearts) * 2 * Math.PI;
+      const radius = 120;
+      const heart = document.createElement('div');
+      heart.classList.add('heart-decoration');
+      
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      
+      heart.style.position = 'absolute';
+      heart.style.left = `calc(50% + ${x}px)`;
+      heart.style.top = `calc(50% + ${y}px)`;
+      heart.style.animation = `spin ${4 + i * 0.5}s linear infinite`;
+      heart.style.width = '12px';
+      heart.style.height = '12px';
+      heart.style.opacity = '0.6';
+      
+      centerImage.parentNode.insertBefore(heart, centerImage.nextSibling);
+    }
+  }
+}
+
+// Create extra decorative hearts
+function createDecorationHearts() {
+  const body = document.body;
+  const decorationCount = 20;
+  
+  for (let i = 0; i < decorationCount; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-decoration');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    heart.style.opacity = 0.3 + Math.random() * 0.4;
+    body.appendChild(heart);
+  }
+}
+
+// Display the saved reply
+window.onload = function() {
+  const savedReply = localStorage.getItem("valentineReply");
+  if (savedReply) {
+    replyText.innerHTML = `<em>"${savedReply}"</em>`;
+    replyText.style.color = "#ff0066";
+    replyText.style.fontStyle = "italic";
+    replyText.style.fontSize = "1.3em";
+    replyText.style.padding = "15px";
+    replyText.style.backgroundColor = "#fff5f7";
+    replyText.style.borderRadius = "10px";
+    replyText.style.borderLeft = "4px solid #ff4081";
+  }
+  
+  // Start the music
+  startMusic();
+  
+  // Create hearts
+  createContainerHearts();
+  createRingHearts();
+  createDecorationHearts();
+  
+  // Create initial hearts
+  for (let i = 0; i < 25; i++) {
+    setTimeout(() => createHeart(), i * 100);
+  }
+  
+  // Create floating hearts continuously
+  setInterval(createHeart, 150);
+};
+
+// Start music automatically
+function startMusic() {
+  const music = document.getElementById('music');
+  const playPromise = music.play();
+  
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      document.querySelector('.music-btn').style.display = 'none';
+    }).catch(() => {
+      document.querySelector('.music-btn').style.display = 'block';
+    });
+  }
+}
+
+// Share function
+function shareLove() {
+  const savedReply = localStorage.getItem("valentineReply");
+  let shareText = "I just said YES to being their Valentine! 💕";
+  
+  if (savedReply) {
+    shareText += `\n\nMy message: "${savedReply}"`;
+  }
+  
+  shareText += "\n\n#ValentinesDay #Love";
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'I Said Yes! 💖',
+      text: shareText,
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(shareText).then(() => {
+      alert("Love message copied to clipboard! 💌\n\nYou can paste it anywhere to share!");
+    });
+  }
+}
+
+// Fallback for audio if autoplay doesn't work
+document.addEventListener('click', function initAudio() {
+  const music = document.getElementById('music');
+  if (music.paused) {
+    music.play();
+  }
+  document.removeEventListener('click', initAudio);
+});
+
+// Add hearts when hovering over message
+document.querySelector('.message-box').addEventListener('mouseover', function() {
+  for (let i = 0; i < 2; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('container-heart');
+    heart.style.left = Math.random() * 90 + 5 + '%';
+    heart.style.top = Math.random() * 90 + 5 + '%';
+    heart.style.animationDelay = '0s';
+    this.appendChild(heart);
+  }
+});
+</script>
+
+</body>
+</html>

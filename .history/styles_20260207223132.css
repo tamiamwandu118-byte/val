@@ -1,0 +1,144 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: pink;
+    text-align: center;
+  }
+  
+  /* QUESTION PAGE */
+  .container {
+    position: relative;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 2;
+    color: white;
+  }
+  
+  h1 {
+    font-size: 3em;
+    text-shadow: 2px 2px 5px red;
+  }
+  
+  .buttons {
+    margin-top: 20px;
+  }
+  
+  .yes-btn, .no-btn {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    text-decoration: none;
+    color: white;
+  }
+  
+  .yes-btn { background: #ff0066; }
+  .no-btn { background: #ff8080; }
+  
+  /* FLOATING HEARTS */
+  .hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+  }
+  
+  .heart::before,
+  .heart::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+  }
+  
+  .heart::before { top: -10px; }
+  .heart::after { left: -10px; }
+  
+  @keyframes float {
+    0% { bottom: -10%; opacity: 1; }
+    100% { bottom: 110%; opacity: 0; }
+  }
+  
+  /* YES PAGE BACKGROUND */
+  .background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('bg-love.jpeg') center/cover no-repeat;
+    z-index: -1;
+    filter: brightness(0.8);
+  }
+  
+  /* CENTER HEART */
+  .center-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .beat-heart {
+    width: 100px;
+    height: 100px;
+    background: hotpink;
+    transform: rotate(45deg);
+    animation: beat 1s infinite;
+  }
+  
+  .beat-heart::before,
+  .beat-heart::after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    background: hotpink;
+    border-radius: 50%;
+    position: absolute;
+  }
+  
+  .beat-heart::before { top: -50px; }
+  .beat-heart::after { left: -50px; }
+  
+  @keyframes beat {
+    0% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(45deg) scale(1.2); }
+    100% { transform: rotate(45deg) scale(1); }
+  }
+  
+  .love-text {
+    color: white;
+    margin-top: 20px;
+    font-size: 2em;
+    text-shadow: 2px 2px 5px red;
+  }
+  
+  /* MUSIC BUTTON */
+  .music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background: #ff0066;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  

@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+  <h1>Will You Be My Valentine? 💕</h1>
+
+  <div class="buttons">
+    <a href="yes.html" class="yes-btn">YES 💗</a>
+    <button class="no-btn">NO 😢</button>
+  </div>
+</div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

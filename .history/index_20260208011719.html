@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine 💖</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="personal-bg"></div>
+<div class="hearts"></div>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💕</h1>
+    <div class="buttons">
+        <a href="yes.html" class="yes-btn">YES 💗</a>
+        <button class="no-btn">NO 😢</button>
+    </div>
+
+    <div class="photo-reference">
+        <p>So you know what you're working with 😉</p>
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <img src="photos/me1.jpeg" alt="My best smile" class="profile-photo">
+                <p class="photo-caption">Me looking cute</p>
+            </div>
+            <div class="photo-frame">
+                <img src="photos/me2.jpeg" alt="You" class="profile-photo">
+                <p class="photo-caption">You looking hella fine</p>
+            </div>
+            <div class="photo-frame">
+                <img src="photos/me3.jpeg" alt="Us" class="profile-photo">
+                <p class="photo-caption">Us looking cute</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="reply-box">
+        <h3>Leave me a  message 💌</h3>
+        <textarea id="loveMessage" placeholder="Write your reply here... (Optional)"></textarea>
+        <p class="char-count">Characters: <span id="charCount">0</span>/500</p>
+    </div>
+</div>
+
+<script>
+    const heartsContainer = document.querySelector(".hearts");
+    const noButton = document.querySelector(".no-btn");
+    const loveMessage = document.getElementById("loveMessage");
+    const charCount = document.getElementById("charCount");
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        heart.style.opacity = 0.7 + Math.random() * 0.3;
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    loveMessage.addEventListener("input", function() {
+        const currentLength = this.value.length;
+        charCount.textContent = currentLength;
+        if (currentLength > 450) {
+            charCount.style.color = "#ff0066";
+            charCount.style.fontWeight = "bold";
+        } else {
+            charCount.style.color = "#666";
+            charCount.style.fontWeight = "normal";
+        }
+    });
+
+    document.querySelector(".yes-btn").addEventListener("click", function() {
+        const message = loveMessage.value.trim();
+        if (message) localStorage.setItem("valentineReply", message);
+    });
+
+    noButton.addEventListener('mouseover', function() {
+        const maxX = window.innerWidth - this.offsetWidth;
+        const maxY = window.innerHeight - this.offsetHeight;
+        this.style.position = 'fixed';
+        this.style.left = Math.floor(Math.random() * maxX) + 'px';
+        this.style.top = Math.floor(Math.random() * maxY) + 'px';
+        this.style.zIndex = '999';
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setInterval(createHeart, 150);
+    });
+</script>
+</body>
+</html>

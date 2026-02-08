@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes 💕</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body onload="startMusic()">
+
+<!-- Background Image -->
+<div class="background-image"></div>
+
+<!-- Hidden Music Button -->
+<button onclick="document.getElementById('music').play()" class="music-btn">
+🎵 Play Music
+</button>
+
+<audio id="music" loop autoplay>
+  
+  <source src="music/love-song.aac" type="audio/aac">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="yes-container">
+  <!-- Center Image -->
+  <img src="couple-image.jpeg" alt="Happy Couple" class="center-image">
+  
+  <!-- Message Box with Reply -->
+  <div class="message-box">
+    <h2>I knew you would say yes coz your a sucker for me 💖</h2>
+    <p>I love you so much baby i cherish every moment that i am privileged to be with you.You are my reason fo looking forward to a day coz its Another that i get to claim you as mine </p>
+    <p>You mean the world to me and I can't wait to celebrate Valentine's Day with you! 🥰</p>
+    <p> your Forever mine , with all my love ❤️</p>
+    
+    <!-- Display the reply if they wrote one -->
+    <div id="userReply" class="user-reply">
+      <h3>Your sweet message to me:</h3>
+      <div class="reply-content">
+        <p id="replyText">You didn't write a message, but that's okay! 💕</p>
+      </div>
+    </div>
+    
+    <p>I promise to cherish you and make every day special.</p>
+    <p>You mean the world to me and I can't wait to celebrate Valentine's Day with you! 🥰</p>
+    <p>Forever yours, with all my love ❤️</p>
+    
+    <!-- Share button -->
+    <button class="share-btn" onclick="shareLove()">Share Our Love 💌</button>
+  </div>
+</div>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+const replyText = document.getElementById("replyText");
+
+// Display the saved reply
+window.onload = function() {
+  const savedReply = localStorage.getItem("valentineReply");
+  if (savedReply) {
+    replyText.innerHTML = `<em>"${savedReply}"</em>`;
+    replyText.style.color = "#ff0066";
+    replyText.style.fontStyle = "italic";
+    replyText.style.fontSize = "1.2em";
+    replyText.style.padding = "10px";
+    replyText.style.backgroundColor = "#fff5f7";
+    replyText.style.borderRadius = "8px";
+  }
+};
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Create floating hearts
+setInterval(createHeart, 300);
+
+// Start music automatically
+function startMusic() {
+  const music = document.getElementById('music');
+  const playPromise = music.play();
+  
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      document.querySelector('.music-btn').style.display = 'none';
+    }).catch(() => {
+      document.querySelector('.music-btn').style.display = 'block';
+    });
+  }
+}
+
+// Share function
+function shareLove() {
+  const savedReply = localStorage.getItem("valentineReply");
+  let shareText = "I just said YES to being their Valentine! 💕";
+  
+  if (savedReply) {
+    shareText += `\n\nMy message: "${savedReply}"`;
+  }
+  
+  shareText += "\n\n#ValentinesDay #Love";
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'I Said Yes! 💖',
+      text: shareText,
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(shareText).then(() => {
+      alert("Love message copied to clipboard! Share it anywhere! 💌");
+    });
+  }
+}
+
+// Add event listener for audio
+document.addEventListener('click', function initAudio() {
+  const music = document.getElementById('music');
+  music.play();
+  document.removeEventListener('click', initAudio);
+});
+</script>
+
+<style>
+/* Additional styles for yes.html */
+.user-reply {
+  margin: 20px 0;
+  padding: 15px;
+  background: linear-gradient(to right, #fff0f5, #ffe6ee);
+  border-radius: 10px;
+  border-left: 5px solid #ff4081;
+}
+
+.user-reply h3 {
+  color: #ff0066;
+  margin-bottom: 10px;
+}
+
+.reply-content {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px dashed #ffb3c6;
+  margin: 10px 0;
+}
+
+.share-btn {
+  padding: 12px 25px;
+  background: linear-gradient(to right, #ff0066, #ff3385);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 0, 102, 0.3);
+}
+
+.share-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 0, 102, 0.5);
+}
+</style>
+
+</body>
+</html>

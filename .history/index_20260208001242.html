@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Repeating background of you -->
+<div class="personal-bg"></div>
+
+<!-- Floating hearts container -->
+<div class="hearts"></div>
+
+<div class="container">
+  <h1>Will You Be My Valentine? 💕</h1>
+  <div class="buttons">
+    <a href="yes.html" class="yes-btn">YES 💗</a>
+    <button class="no-btn">NO 😢</button>
+  </div>
+  <!-- Photo gallery first -->
+  <div class="photo-reference">
+    <p>So you know what you're working with 😉</p>
+    <div class="photo-gallery">
+      <div class="photo-frame">
+        <img src="photos/me1.jpeg" alt="My best smile for you" class="profile-photo">
+        <p class="photo-caption">Me looking cute</p>
+      </div>
+      <div class="photo-frame">
+        <img src="photos/me2.jpeg" alt="You looking hella fine" class="profile-photo">
+        <p class="photo-caption">You looking hella fine</p>
+      </div>
+      <div class="photo-frame">
+        <img src="photos/me3.jpeg" alt="Us looking cute" class="profile-photo">
+        <p class="photo-caption">Us looking cute</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Reply box below photos -->
+  <div class="reply-box">
+    <h3>Leave me a sweet message 💌</h3>
+    <textarea id="loveMessage" placeholder="Write your reply here... (Optional)"></textarea>
+    <p class="char-count">Characters: <span id="charCount">0</span>/500</p>
+  </div>
+
+  
+</div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+const noButton = document.querySelector(".no-btn");
+const loveMessage = document.getElementById("loveMessage");
+const charCount = document.getElementById("charCount");
+
+// Create main floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heart.style.opacity = 0.7 + Math.random() * 0.3;
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Create container hearts (small hearts inside boxes)
+function createContainerHearts() {
+  // Create hearts inside main container
+  const container = document.querySelector('.container');
+  if (container) {
+    const heartCount = 8;
+    for (let i = 0; i < heartCount; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('container-heart');
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(heart);
+    }
+  }
+  
+  // Create heart shadows around boxes
+  createHeartShadows();
+}
+
+// Create heart shadows around boxes
+function createHeartShadows() {
+  const boxes = document.querySelectorAll('.container, .reply-box, .photo-frame');
+  
+  boxes.forEach(box => {
+    const shadowCount = 4;
+    for (let i = 0; i < shadowCount; i++) {
+      const shadow = document.createElement('div');
+      shadow.classList.add('heart-shadow');
+      
+      // Position shadows around the box
+      const positions = ['-20px -20px', 'calc(100% + 20px) -20px', '-20px calc(100% + 20px)', 'calc(100% + 20px) calc(100% + 20px)'];
+      const [left, top] = positions[i].split(' ');
+      shadow.style.left = left;
+      shadow.style.top = top;
+      shadow.style.animationDelay = (Math.random() * 3) + 's';
+      
+      box.parentNode.insertBefore(shadow, box.nextSibling);
+    }
+  });
+}
+
+// Create extra decorative hearts
+function createDecorationHearts() {
+  const body = document.body;
+  const decorationCount = 15;
+  
+  for (let i = 0; i < decorationCount; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-decoration');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    heart.style.opacity = 0.3 + Math.random() * 0.4;
+    body.appendChild(heart);
+  }
+}
+
+// Character counter for reply box
+loveMessage.addEventListener("input", function() {
+  const currentLength = this.value.length;
+  charCount.textContent = currentLength;
+  
+  if (currentLength > 500) {
+    this.value = this.value.substring(0, 500);
+    charCount.textContent = 500;
+  }
+  
+  // Change color when approaching limit
+  if (currentLength > 450) {
+    charCount.style.color = "#ff0066";
+    charCount.style.fontWeight = "bold";
+  } else {
+    charCount.style.color = "#666";
+    charCount.style.fontWeight = "normal";
+  }
+});
+
+// Save message when clicking YES
+document.querySelector(".yes-btn").addEventListener("click", function(e) {
+  const message = loveMessage.value.trim();
+  if (message) {
+    localStorage.setItem("valentineReply", message);
+  }
+  
+  // Add a cute effect
+  const originalText = this.innerHTML;
+  this.innerHTML = "Saving your message... 💖";
+  setTimeout(() => {
+    this.innerHTML = originalText;
+  }, 800);
+});
+
+// Make the NO button move away
+noButton.addEventListener('mouseover', function() {
+  const maxX = window.innerWidth - this.offsetWidth;
+  const maxY = window.innerHeight - this.offsetHeight;
+  
+  const randomX = Math.floor(Math.random() * maxX);
+  const randomY = Math.floor(Math.random() * maxY);
+  
+  this.style.position = 'absolute';
+  this.style.left = randomX + 'px';
+  this.style.top = randomY + 'px';
+  this.style.transition = 'all 0.5s ease';
+});
+
+// If NO is clicked anyway
+noButton.addEventListener('click', function() {
+  const message = loveMessage.value.trim();
+  if (message) {
+    if(confirm("But you wrote such a sweet message! Are you sure? 😢")) {
+      window.location.href = "yes.html";
+    }
+  } else {
+    if(confirm("Are you sure? 😢 I really want you to be my Valentine!")) {
+      window.location.href = "yes.html";
+    }
+  }
+});
+
+// Initialize everything when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  // Create floating hearts more frequently
+  setInterval(createHeart, 150);
+  
+  // Create container hearts and decorations
+  createContainerHearts();
+  createDecorationHearts();
+  
+  // Create initial hearts
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => createHeart(), i * 100);
+  }
+});
+
+// Add hearts to reply box on focus
+loveMessage.addEventListener('focus', function() {
+  const replyBox = this.closest('.reply-box');
+  for (let i = 0; i < 3; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('container-heart');
+    heart.style.left = Math.random() * 90 + 5 + '%';
+    heart.style.top = '10px';
+    heart.style.animationDelay = (Math.random() * 2) + 's';
+    replyBox.appendChild(heart);
+  }
+});
+</script>
+
+</body>
+</html>

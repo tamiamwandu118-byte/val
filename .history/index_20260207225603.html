@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+  <h1>Will You Be My Valentine? 💕</h1>
+
+  <div class="buttons">
+    <a href="yes.html" class="yes-btn">YES 💗</a>
+    <button class="no-btn">NO 😢</button>
+  </div>
+</div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+const noButton = document.querySelector(".no-btn");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Create floating hearts
+setInterval(createHeart, 300);
+
+// Make the NO button move away when hovered
+noButton.addEventListener('mouseover', function() {
+  const maxX = window.innerWidth - this.offsetWidth;
+  const maxY = window.innerHeight - this.offsetHeight;
+  
+  const randomX = Math.floor(Math.random() * maxX);
+  const randomY = Math.floor(Math.random() * maxY);
+  
+  this.style.position = 'absolute';
+  this.style.left = randomX + 'px';
+  this.style.top = randomY + 'px';
+  this.style.transition = 'all 0.5s ease';
+});
+
+// If NO is clicked anyway, redirect to yes page with a message
+noButton.addEventListener('click', function() {
+  if(confirm("Are you sure? 😢 I really want you to be my Valentine!")) {
+    window.location.href = "yes.html";
+  }
+});
+</script>
+
+</body>
+</html>
+

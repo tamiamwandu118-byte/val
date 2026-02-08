@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Said Yes 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="background-image"></div>
+<div class="hearts"></div>
+
+<button onclick="document.getElementById('music').play()" class="music-btn">🎵 Play Music</button>
+
+<audio id="music" loop>
+    <source src="music/love-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="yes-container">
+    <img src="couple-image.jpeg" alt="Happy Couple" class="center-image">
+    
+    <div class="message-box">
+        <h2>I knew you'd say yes! 💖</h2>
+        <p>I love you so much baby! I cherish every moment that I am privileged to be with you.</p>
+        <p>You are my reason for looking forward to a day coz it's another that I get to claim you as mine.</p>
+        
+        <div id="userReply" class="user-reply">
+            <h3>Your sweet message to me:</h3>
+            <div class="reply-content">
+                <p id="replyText">You didn't write a message, but that's okay! 💕</p>
+            </div>
+        </div>
+        
+        <p>Your Forever mine, with all my love ❤️</p>
+        <button class="share-btn" onclick="shareLove()">Share Our Love 💌</button>
+    </div>
+</div>
+
+<script>
+    const heartsContainer = document.querySelector(".hearts");
+    const replyText = document.getElementById("replyText");
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    window.onload = function() {
+        const savedReply = localStorage.getItem("valentineReply");
+        if (savedReply) {
+            replyText.innerHTML = `<em>"${savedReply}"</em>`;
+        }
+        setInterval(createHeart, 150);
+        
+        // Auto-play attempt
+        const music = document.getElementById('music');
+        music.play().catch(() => {
+            document.querySelector('.music-btn').style.display = 'block';
+        });
+    };
+
+    function shareLove() {
+        const text = "I just said YES to being their Valentine! 💕";
+        if (navigator.share) {
+            navigator.share({ title: 'I Said Yes!', text: text, url: window.location.href });
+        } else {
+            navigator.clipboard.writeText(text);
+            alert("Copied to clipboard! 💌");
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes 💕</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body onload="startMusic()">
+
+<!-- Background Image (bg-love) -->
+<div class="background-image"></div>
+
+<!-- Hidden Music Button -->
+<button onclick="document.getElementById('music').play()" class="music-btn">
+🎵 Play Music
+</button>
+
+<audio id="music" loop autoplay>
+  <source src="music/love-song.aac" type="audio/aac">
+  <source src="music/love-song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="yes-container">
+  <!-- Circle Image of you both -->
+  <img src="couple-image.jpeg" alt="Happy Couple" class="center-image">
+  
+  <!-- Message Box -->
+  <div class="message-box">
+    <h2>I knew you would say yes coz you're a sucker for me 💖</h2>
+    
+    <p>I love you so much baby! I cherish every moment that I am privileged to be with you.</p>
+    <p>You are my reason for looking forward to a day coz it's another that I get to claim you as mine.</p>
+    <p>You mean the world to me and I can't wait to celebrate Valentine's Day with you! 🥰</p>
+    <p>Your Forever mine, with all my love ❤️</p>
+    
+    <!-- Display their reply -->
+    <div id="userReply" class="user-reply">
+      <h3>Your sweet message to me:</h3>
+      <div class="reply-content">
+        <p id="replyText">You didn't write a message, but that's okay! 💕</p>
+      </div>
+    </div>
+    
+    <p>I promise to cherish you and make every day special.</p>
+    <p>Can't wait to see you on Valentine's Day! 💘</p>
+    
+    <button class="share-btn" onclick="shareLove()">Share Our Love 💌</button>
+  </div>
+</div>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+const replyText = document.getElementById("replyText");
+
+// Display the saved reply
+window.onload = function() {
+  const savedReply = localStorage.getItem("valentineReply");
+  if (savedReply) {
+    replyText.innerHTML = `<em>"${savedReply}"</em>`;
+    replyText.style.color = "#ff0066";
+    replyText.style.fontStyle = "italic";
+    replyText.style.fontSize = "1.3em";
+    replyText.style.padding = "15px";
+    replyText.style.backgroundColor = "#fff5f7";
+    replyText.style.borderRadius = "10px";
+    replyText.style.borderLeft = "4px solid #ff4081";
+  }
+  
+  // Start the music
+  startMusic();
+};
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Create floating hearts
+setInterval(createHeart, 300);
+
+// Start music automatically
+function startMusic() {
+  const music = document.getElementById('music');
+  const playPromise = music.play();
+  
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      document.querySelector('.music-btn').style.display = 'none';
+    }).catch(() => {
+      document.querySelector('.music-btn').style.display = 'block';
+    });
+  }
+}
+
+// Share function
+function shareLove() {
+  const savedReply = localStorage.getItem("valentineReply");
+  let shareText = "I just said YES to being their Valentine! 💕";
+  
+  if (savedReply) {
+    shareText += `\n\nMy message: "${savedReply}"`;
+  }
+  
+  shareText += "\n\n#ValentinesDay #Love";
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'I Said Yes! 💖',
+      text: shareText,
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(shareText).then(() => {
+      alert("Love message copied to clipboard! 💌\n\nYou can paste it anywhere to share!");
+    });
+  }
+}
+
+// Fallback for audio if autoplay doesn't work
+document.addEventListener('click', function initAudio() {
+  const music = document.getElementById('music');
+  if (music.paused) {
+    music.play();
+  }
+  document.removeEventListener('click', initAudio);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes 💕</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body onload="startMusic()">
+
+<!-- Background Image -->
+<div class="background-image"></div>
+
+<!-- Hidden Music Button -->
+<button onclick="document.getElementById('music').play()" class="music-btn">
+🎵 Play Music
+</button>
+
+<audio id="music" loop autoplay>
+  
+  <source src="love-music.aac" type="audio/aac">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="yes-container">
+  <!-- Center Image -->
+  <img src="couple-image.jpeg" alt="Happy Couple" class="center-image">
+  
+  <!-- Message Box -->
+  <div class="message-box">
+    <h2>I new you would say yes coz your are a sucker for me 💖</h2>
+    <p>This is our second Valentine and many more to come i love so much baby.</p>
+    <p>You mean the world to me and I can't wait to celebrate Valentine's Day with you my love! 🥰</p>
+    <p>Forever yours, with all my love ❤️</p>
+  </div>
+</div>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<script>
+const heartsContainer = document.querySelector(".hearts");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Create floating hearts
+setInterval(createHeart, 300);
+
+// Start music automatically
+function startMusic() {
+  const music = document.getElementById('music');
+  
+  // Some browsers require user interaction before playing audio
+  // So we'll try to play and if it fails, we'll show the button
+  const playPromise = music.play();
+  
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      // Audio started successfully, hide the button
+      document.querySelector('.music-btn').style.display = 'none';
+    }).catch(() => {
+      // Audio couldn't start automatically, show the button
+      document.querySelector('.music-btn').style.display = 'block';
+    });
+  }
+}
+
+// Add event listener to the document to start music on first user interaction
+document.addEventListener('click', function initAudio() {
+  const music = document.getElementById('music');
+  music.play().then(() => {
+    console.log("Music started after user interaction");
+  }).catch(e => {
+    console.log("Audio play failed:", e);
+  });
+  
+  // Remove this listener after first interaction
+  document.removeEventListener('click', initAudio);
+});
+</script>
+
+</body>
+</html>
